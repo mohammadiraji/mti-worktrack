@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MTI WorkTrack">
+<meta name="theme-color" content="#2D6880">
+<title>MTI WorkTrack</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMTgwIDE4MCI+PHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0iIzJENjg4MCIvPjxyZWN0IHg9IjQ4IiB5PSIxMDIiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzMCIgcng9IjQiIGZpbGw9IiNGNUM0QTgiLz48cmVjdCB4PSI4MSIgeT0iNzgiIHdpZHRoPSIxOCIgaGVpZ2h0PSI1NCIgcng9IjQiIGZpbGw9IiNFODVEMkYiLz48cmVjdCB4PSIxMTQiIHk9IjU0IiB3aWR0aD0iMTgiIGhlaWdodD0iNzgiIHJ4PSI0IiBmaWxsPSIjN0JCOENDIi8+PC9zdmc+">
+<link rel="manifest" href='data:application/json,{"name":"MTI WorkTrack","short_name":"WorkTrack","start_url":".","display":"standalone","background_color":"%23FAF7F4","theme_color":"%232D6880","icons":[{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTgwIDE4MCI+PHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0iIzJENjg4MCIvPjxyZWN0IHg9IjQ4IiB5PSIxMDIiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzMCIgcng9IjQiIGZpbGw9IiNGNUM0QTgiLz48cmVjdCB4PSI4MSIgeT0iNzgiIHdpZHRoPSIxOCIgaGVpZ2h0PSI1NCIgcng9IjQiIGZpbGw9IiNFODVEMkYiLz48cmVjdCB4PSIxMTQiIHk9IjU0IiB3aWR0aD0iMTgiIGhlaWdodD0iNzgiIHJ4PSI0IiBmaWxsPSIjN0JCOENDIi8+PC9zdmc+","sizes":"192x192","type":"image/svg+xml"}]}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.7.0/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --or:#E85D2F;--or-l:#FDF0E8;--or-m:#F5C4A8;
+  --sky:#7BB8CC;--sky-d:#2D6880;--sky-dd:#1A4F62;--sky-l:#D8EEF5;
+  --sand:#E8DDD0;--sand-m:#C9B9A8;--sand-d:#8C7B6E;
+  --clay:#7A4A30;--clay-l:#B87050;
+  --ww:#FAF7F4;--txt:#2C1F14;--txt-m:#6B5040;--txt-s:#9C8070;
+}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--sand);color:var(--txt);-webkit-font-smoothing:antialiased;}
+.app{max-width:1000px;margin:0 auto;background:var(--ww);min-height:100vh;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,0.06);}
+.topbar{background:var(--sky-d);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:54px;position:sticky;top:0;z-index:10;}
+.logo{font-family:'Fraunces',serif;font-size:18px;font-weight:500;color:#fff;letter-spacing:0.02em;}
+.logo span{color:var(--or-m);}
+.top-nav{display:flex;gap:2px;flex-wrap:wrap;}
+.tn{font-size:12px;padding:6px 12px;border-radius:7px;color:rgba(255,255,255,0.6);border:none;background:none;cursor:pointer;font-family:'Inter',sans-serif;transition:0.15s;}
+.tn.a{background:rgba(255,255,255,0.18);color:#fff;font-weight:500;}
+.tn:hover:not(.a){background:rgba(255,255,255,0.1);color:#fff;}
+.tn i{font-size:13px;margin-right:3px;vertical-align:-1px;}
+.content{flex:1;padding:1.5rem;display:flex;flex-direction:column;gap:1.25rem;}
+.page{display:none;flex-direction:column;gap:1.25rem;animation:fade 0.3s;}
+.page.active{display:flex;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.page-h{font-family:'Fraunces',serif;font-size:22px;font-weight:500;color:var(--txt);}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+.stat{background:#fff;border:0.5px solid var(--sand-m);border-radius:12px;padding:12px 14px;}
+.stat-accent{border-left:3px solid var(--or);}
+.stat-accent-sky{border-left:3px solid var(--sky);}
+.stat-lbl{font-size:11px;color:var(--txt-s);margin-bottom:3px;}
+.stat-val{font-family:'Fraunces',serif;font-size:24px;font-weight:500;color:var(--txt);}
+.stat-sub{font-size:10px;color:var(--txt-s);margin-top:2px;}
+.card{background:#fff;border:0.5px solid var(--sand-m);border-radius:14px;padding:1.25rem 1.5rem;}
+.card-title{font-size:13px;font-weight:500;color:var(--txt);margin-bottom:1rem;display:flex;align-items:center;gap:6px;}
+.card-title i{font-size:15px;color:var(--sky-d);}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:1rem;}
+.day-col{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.day-name{font-size:10px;color:var(--txt-s);text-transform:uppercase;letter-spacing:0.05em;}
+.day-bar-wrap{width:28px;height:90px;display:flex;align-items:flex-end;background:var(--sand);border-radius:5px;overflow:hidden;}
+.day-bar{width:100%;border-radius:5px 5px 0 0;transition:height 0.4s cubic-bezier(.2,.8,.2,1);}
+.day-hrs{font-size:10px;color:var(--txt-s);}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--txt-s);}
+.legend span{display:flex;align-items:center;gap:5px;}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block;}
+.app-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--sand);font-size:13px;}
+.app-row:last-child{border-bottom:none;}
+.app-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.app-name{flex:1;color:var(--txt);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.app-cat{font-size:10px;padding:2px 8px;border-radius:99px;flex-shrink:0;}
+.cat-work{background:var(--or-l);color:var(--clay);}
+.cat-learning{background:var(--sky-l);color:var(--sky-dd);}
+.cat-personal{background:var(--sand);color:var(--sand-d);}
+.cat-other{background:var(--sand);color:var(--txt-s);}
+.app-bar-wrap{width:90px;height:6px;background:var(--sand);border-radius:3px;overflow:hidden;}
+.app-bar-fill{height:100%;border-radius:3px;transition:width 0.4s;}
+.app-dur{min-width:42px;text-align:right;color:var(--txt-s);font-size:12px;}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(--txt-s);padding:5px;border-radius:5px;font-size:16px;display:flex;align-items:center;transition:0.15s;}
+.icon-btn:hover{background:var(--sand);color:var(--txt);}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:9px;border:0.5px solid var(--sand-m);background:var(--ww);color:var(--txt-m);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;transition:0.15s;}
+.btn:hover{background:var(--sand);}
+.btn:active{transform:scale(0.98);}
+.btn-or{background:var(--or);color:#fff;border-color:var(--or);}
+.btn-or:hover{background:var(--clay-l);border-color:var(--clay-l);}
+.btn-sky{background:var(--sky-d);color:#fff;border-color:var(--sky-d);}
+.btn-sky:hover{background:var(--sky-dd);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group.full{grid-column:1/-1;}
+label{font-size:12px;color:var(--txt-s);}
+input,select,textarea{font-size:14px;padding:9px 12px;border-radius:9px;border:0.5px solid var(--sand-m);background:var(--ww);color:var(--txt);width:100%;font-family:'Inter',sans-serif;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(232,93,47,0.1);}
+.month-nav{display:flex;align-items:center;gap:8px;}
+.month-label{font-size:14px;font-weight:500;color:var(--txt);min-width:160px;text-align:center;}
+.period-row{display:flex;gap:4px;flex-wrap:wrap;}
+.pr{font-size:12px;padding:6px 14px;border-radius:7px;border:0.5px solid var(--sand-m);background:#fff;color:var(--txt-s);cursor:pointer;font-family:'Inter',sans-serif;transition:0.15s;}
+.pr.a{background:var(--sky-d);color:#fff;border-color:var(--sky-d);}
+.entry-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:0.5px solid var(--sand);font-size:13px;}
+.entry-row:last-child{border-bottom:none;}
+.entry-info{flex:1;min-width:0;}
+.entry-name{font-weight:500;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.entry-meta{font-size:11px;color:var(--txt-s);margin-top:1px;}
+.entry-dur{min-width:50px;text-align:right;color:var(--txt-s);flex-shrink:0;}
+.ai-box{background:var(--sky-l);border:0.5px solid var(--sky);border-radius:14px;padding:1.5rem;}
+.ai-hdr{font-size:14px;font-weight:500;color:var(--sky-dd);margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.ai-body{font-size:13px;color:var(--sky-d);line-height:1.75;white-space:pre-wrap;}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(26,79,98,0.45);align-items:center;justify-content:center;z-index:100;padding:1rem;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:1.75rem;width:440px;max-width:100%;display:flex;flex-direction:column;gap:1.1rem;}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-family:'Fraunces',serif;font-size:18px;font-weight:500;color:var(--txt);}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--txt-s);font-size:13px;}
+.success-msg{font-size:13px;color:var(--sky-d);display:none;margin-top:10px;align-items:center;gap:5px;}
+.tip{background:var(--or-l);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--clay);display:flex;align-items:center;gap:8px;}
+.tip i{font-size:17px;color:var(--or);flex-shrink:0;}
+.seed-note{font-size:11px;color:var(--txt-s);text-align:center;padding-top:6px;}
+@media(max-width:600px){
+  .top-nav .tn span{display:none;}
+  .top-nav .tn i{margin-right:0;font-size:16px;}
+  .form-grid{grid-template-columns:1fr;}
+  .content{padding:1rem;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="logo">MTI <span>WorkTrack</span></div>
+    <div class="top-nav">
+      <button class="tn a" onclick="showPage('dashboard',this)"><i class="ti ti-calendar"></i><span>Dashboard</span></button>
+      <button class="tn" onclick="showPage('log',this)"><i class="ti ti-plus"></i><span>Log</span></button>
+      <button class="tn" onclick="showPage('entries',this)"><i class="ti ti-list"></i><span>Entries</span></button>
+      <button class="tn" onclick="showPage('reports',this)"><i class="ti ti-chart-bar"></i><span>Reports</span></button>
+      <button class="tn" onclick="showPage('ai',this)"><i class="ti ti-sparkles"></i><span>AI</span></button>
+      <button class="tn" onclick="showPage('import',this)"><i class="ti ti-upload"></i><span>Import</span></button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="page active" id="page-dashboard">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div class="month-nav">
+          <button class="icon-btn" onclick="shiftWeek(-1)" aria-label="Previous"><i class="ti ti-arrow-left"></i></button>
+          <div class="month-label" id="week-label"></div>
+          <button class="icon-btn" onclick="shiftWeek(1)" aria-label="Next"><i class="ti ti-arrow-right"></i></button>
+        </div>
+        <div class="period-row">
+          <button class="pr a" onclick="setPeriod('week',this)">Week</button>
+          <button class="pr" onclick="setPeriod('month',this)">Month</button>
+          <button class="pr" onclick="setPeriod('quarter',this)">Quarter</button>
+          <button class="pr" onclick="setPeriod('year',this)">Year</button>
+        </div>
+      </div>
+      <div class="stats-row" id="dash-stats"></div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-calendar-week"></i> Weekly activity</div>
+        <div class="week-grid" id="week-grid"></div>
+        <div class="legend">
+          <span><i style="background:var(--or)"></i>Work</span>
+          <span><i style="background:var(--sky)"></i>Learning</span>
+          <span><i style="background:var(--sand-m)"></i>Other / personal</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-device-desktop"></i> Top apps this period</div>
+        <div id="app-list"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-log">
+      <div class="page-h">Log a time entry</div>
+      <div class="tip"><i class="ti ti-info-circle"></i> Log everything — you can mark personal time and remove it from reports later.</div>
+      <div class="card">
+        <div class="form-grid">
+          <div class="form-group"><label>App / Activity</label><input id="f-app" placeholder="e.g. Photoshop, YouTube, Figma…"></div>
+          <div class="form-group"><label>Category</label>
+            <select id="f-cat"><option value="work">Work</option><option value="learning">Learning</option><option value="personal">Personal</option><option value="other">Other</option></select>
+          </div>
+          <div class="form-group"><label>Date</label><input id="f-date" type="date"></div>
+          <div class="form-group"><label>Duration (minutes)</label><input id="f-dur" type="number" min="1" placeholder="e.g. 90"></div>
+          <div class="form-group full"><label>Notes (optional)</label><textarea id="f-notes" rows="2" placeholder="What were you working on?"></textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:1.25rem;">
+          <button class="btn btn-or" onclick="addEntry()"><i class="ti ti-plus"></i> Add entry</button>
+          <button class="btn" onclick="clearForm()">Clear</button>
+        </div>
+        <div class="success-msg" id="log-msg"><i class="ti ti-check"></i> Entry saved!</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-entries">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div class="page-h">All entries</div>
+        <select id="filter-cat" onchange="renderEntries()" style="width:auto;font-size:13px;padding:7px 10px;">
+          <option value="">All categories</option>
+          <option value="work">Work</option>
+          <option value="learning">Learning</option>
+          <option value="personal">Personal</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="card" id="entries-list"></div>
+    </div>
+
+    <div class="page" id="page-reports">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div class="page-h">Reports</div>
+        <button class="btn btn-sky" onclick="exportCSV()"><i class="ti ti-download"></i> Export CSV</button>
+      </div>
+      <div class="stats-row" id="report-stats"></div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-chart-bar"></i> Monthly hours — last 6 months</div>
+        <div style="position:relative;width:100%;height:240px;"><canvas id="monthlyChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-apps"></i> All apps by total time</div>
+        <div id="report-apps"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-ai">
+      <div class="page-h">AI work summary</div>
+      <div class="card">
+        <div style="font-size:13px;color:var(--txt-s);margin-bottom:1.25rem;">Generate a professional summary of your tracked hours — suitable for the tax office (Belastingdienst) or clients.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem;align-items:center;">
+          <select id="ai-period" style="width:auto;font-size:14px;padding:9px;">
+            <option value="month">This month</option>
+            <option value="quarter">Last 3 months</option>
+            <option value="year">This year</option>
+          </select>
+          <button class="btn btn-or" onclick="generateAI()"><i class="ti ti-sparkles"></i> Generate summary</button>
+          <button class="btn" onclick="copyAI()" id="copy-btn" style="display:none;"><i class="ti ti-copy"></i> Copy</button>
+        </div>
+        <div id="ai-output"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-import">
+      <div class="page-h">Import CSV</div>
+      <div class="tip"><i class="ti ti-file-text"></i> Export from Timing or any tracker. Columns: app, category, date (YYYY-MM-DD), minutes, notes</div>
+      <div class="card">
+        <textarea id="csv-input" rows="8" placeholder="app,category,date,minutes,notes&#10;Photoshop,work,2026-05-01,120,Logo design&#10;YouTube,learning,2026-05-02,45,Design tutorial"></textarea>
+        <div style="margin-top:1.25rem;display:flex;gap:8px;">
+          <button class="btn btn-sky" onclick="importCSV()"><i class="ti ti-upload"></i> Import</button>
+          <button class="btn" onclick="loadSample()">Load sample data</button>
+        </div>
+        <div id="import-msg" style="margin-top:10px;font-size:13px;display:none;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-bg" id="edit-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">Edit entry</div>
+      <button class="icon-btn" onclick="closeModal()" aria-label="Close"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>App / Activity</label><input id="e-app"></div>
+      <div class="form-group"><label>Category</label>
+        <select id="e-cat"><option value="work">Work</option><option value="learning">Learning</option><option value="personal">Personal</option><option value="other">Other</option></select>
+      </div>
+      <div class="form-group"><label>Date</label><input id="e-date" type="date"></div>
+      <div class="form-group"><label>Duration (minutes)</label><input id="e-dur" type="number" min="1"></div>
+      <div class="form-group full"><label>Notes</label><textarea id="e-notes" rows="2"></textarea></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-or" onclick="saveEdit()">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let entries=[], currentPeriod='week', weekOffset=0, editingId=null, monthlyChart=null, lastAI='';
+try{const s=localStorage.getItem('mti_worktrack');if(s)entries=JSON.parse(s);}catch(e){}
+function save(){try{localStorage.setItem('mti_worktrack',JSON.stringify(entries));}catch(e){}}
+function today(){return new Date().toISOString().split('T')[0];}
+document.getElementById('f-date').value=today();
+
+const APP_COLORS=['#E85D2F','#7BB8CC','#7A4A30','#4A8FA8','#B87050','#2D6880','#C9B9A8','#8C7B6E'];
+function colorForApp(name){let h=0;for(let c of name)h=(h*31+c.charCodeAt(0))&0xffff;return APP_COLORS[h%APP_COLORS.length];}
+function fmtHrs(mins){const h=Math.floor(mins/60),m=mins%60;if(h===0)return m+'m';if(m===0)return h+'h';return h+'h '+m+'m';}
+
+function getWeekDates(offset){
+  const now=new Date();const dow=now.getDay();
+  const monday=new Date(now);monday.setDate(now.getDate()-(dow===0?6:dow-1)+(offset*7));
+  const days=[];for(let i=0;i<7;i++){const d=new Date(monday);d.setDate(monday.getDate()+i);days.push(d.toISOString().split('T')[0]);}
+  return days;
+}
+function getPeriodDates(){
+  const now=new Date();
+  if(currentPeriod==='week'){const days=getWeekDates(weekOffset);return{start:days[0],end:days[6]};}
+  let start;
+  if(currentPeriod==='month')start=new Date(now.getFullYear(),now.getMonth(),1);
+  else if(currentPeriod==='quarter')start=new Date(now.getFullYear(),now.getMonth()-2,1);
+  else start=new Date(now.getFullYear(),0,1);
+  return{start:start.toISOString().split('T')[0],end:today()};
+}
+function filterByPeriod(){const{start,end}=getPeriodDates();return entries.filter(e=>e.date>=start&&e.date<=end);}
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tn').forEach(b=>b.classList.remove('a'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn)btn.classList.add('a');
+  if(id==='dashboard')renderDashboard();
+  if(id==='entries')renderEntries();
+  if(id==='reports')renderReports();
+}
+function setPeriod(p,btn){currentPeriod=p;weekOffset=0;document.querySelectorAll('.pr').forEach(b=>b.classList.remove('a'));btn.classList.add('a');renderDashboard();}
+function shiftWeek(d){weekOffset+=d;renderDashboard();}
+
+function renderDashboard(){
+  const list=filterByPeriod();
+  const totalMins=list.reduce((s,e)=>s+e.minutes,0);
+  const workMins=list.filter(e=>e.category==='work').reduce((s,e)=>s+e.minutes,0);
+  const learnMins=list.filter(e=>e.category==='learning').reduce((s,e)=>s+e.minutes,0);
+  const days=new Set(list.map(e=>e.date)).size;
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat stat-accent"><div class="stat-lbl">Total tracked</div><div class="stat-val">${fmtHrs(totalMins)}</div><div class="stat-sub">${days} active days</div></div>
+    <div class="stat stat-accent"><div class="stat-lbl">Work</div><div class="stat-val">${fmtHrs(workMins)}</div><div class="stat-sub">${totalMins?Math.round(workMins/totalMins*100):0}% of total</div></div>
+    <div class="stat stat-accent-sky"><div class="stat-lbl">Learning</div><div class="stat-val">${fmtHrs(learnMins)}</div><div class="stat-sub">${totalMins?Math.round(learnMins/totalMins*100):0}% of total</div></div>
+    <div class="stat"><div class="stat-lbl">Avg / day</div><div class="stat-val">${days?fmtHrs(Math.round(totalMins/days)):'—'}</div><div class="stat-sub">tracked days</div></div>`;
+  const weekDays=getWeekDates(weekOffset);
+  const dayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const maxDay=Math.max(...weekDays.map(d=>entries.filter(e=>e.date===d).reduce((s,e)=>s+e.minutes,0)),1);
+  if(currentPeriod==='week'){
+    const f=new Date(weekDays[0]).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+new Date(weekDays[6]).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    document.getElementById('week-label').textContent=f;
+  }else{document.getElementById('week-label').textContent={month:'This month',quarter:'Last 3 months',year:'This year'}[currentPeriod];}
+  let wh='';
+  weekDays.forEach((date,i)=>{
+    const de=entries.filter(e=>e.date===date);
+    const mins=de.reduce((s,e)=>s+e.minutes,0);
+    const workM=de.filter(e=>e.category==='work').reduce((s,e)=>s+e.minutes,0);
+    const learnM=de.filter(e=>e.category==='learning').reduce((s,e)=>s+e.minutes,0);
+    const col=workM>=learnM&&workM>0?'#E85D2F':learnM>0?'#7BB8CC':'#C9B9A8';
+    const isToday=date===today();
+    wh+=`<div class="day-col"><div class="day-name" style="${isToday?'color:#E85D2F;font-weight:500':''}">${dayNames[i]}</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.round(mins/maxDay*100)}%;background:${col}"></div></div><div class="day-hrs">${mins>0?fmtHrs(mins):'—'}</div></div>`;
+  });
+  document.getElementById('week-grid').innerHTML=wh;
+  const appMap={},appCat={};
+  list.forEach(e=>{appMap[e.app]=(appMap[e.app]||0)+e.minutes;appCat[e.app]=e.category;});
+  const top=Object.entries(appMap).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxApp=top[0]?.[1]||1;
+  const cc={work:'cat-work',learning:'cat-learning',personal:'cat-personal',other:'cat-other'};
+  document.getElementById('app-list').innerHTML=top.length?top.map(([n,m])=>`<div class="app-row"><div class="app-dot" style="background:${colorForApp(n)}"></div><div class="app-name">${n}</div><span class="app-cat ${cc[appCat[n]||'other']}">${appCat[n]||'other'}</span><div class="app-bar-wrap"><div class="app-bar-fill" style="width:${Math.round(m/maxApp*100)}%;background:${colorForApp(n)}"></div></div><div class="app-dur">${fmtHrs(m)}</div></div>`).join(''):'<div class="empty">No entries yet for this period. Go to "Log" to add some, or load sample data from "Import".</div>';
+}
+
+function renderEntries(){
+  const cat=document.getElementById('filter-cat').value;
+  const list=[...entries].filter(e=>!cat||e.category===cat).sort((a,b)=>b.date.localeCompare(a.date));
+  const cc={work:'cat-work',learning:'cat-learning',personal:'cat-personal',other:'cat-other'};
+  document.getElementById('entries-list').innerHTML=list.length?list.map(e=>`<div class="entry-row"><div class="app-dot" style="background:${colorForApp(e.app)}"></div><div class="entry-info"><div class="entry-name">${e.app}</div><div class="entry-meta">${e.date}${e.notes?' · '+e.notes:''}</div></div><span class="app-cat ${cc[e.category]}">${e.category}</span><div class="entry-dur">${fmtHrs(e.minutes)}</div><button class="icon-btn" onclick="openEdit('${e.id}')" aria-label="Edit"><i class="ti ti-edit"></i></button><button class="icon-btn" onclick="deleteEntry('${e.id}')" aria-label="Delete"><i class="ti ti-trash"></i></button></div>`).join(''):'<div class="empty">No entries yet.</div>';
+}
+
+function renderReports(){
+  const totalMins=entries.reduce((s,e)=>s+e.minutes,0);
+  const workMins=entries.filter(e=>e.category==='work').reduce((s,e)=>s+e.minutes,0);
+  const learnMins=entries.filter(e=>e.category==='learning').reduce((s,e)=>s+e.minutes,0);
+  document.getElementById('report-stats').innerHTML=`
+    <div class="stat stat-accent"><div class="stat-lbl">All-time total</div><div class="stat-val">${fmtHrs(totalMins)}</div></div>
+    <div class="stat stat-accent"><div class="stat-lbl">Work</div><div class="stat-val">${fmtHrs(workMins)}</div></div>
+    <div class="stat stat-accent-sky"><div class="stat-lbl">Learning</div><div class="stat-val">${fmtHrs(learnMins)}</div></div>
+    <div class="stat"><div class="stat-lbl">Entries</div><div class="stat-val">${entries.length}</div></div>`;
+  const now=new Date();const months=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.toISOString().slice(0,7),label:d.toLocaleString('default',{month:'short'})});}
+  const mData=months.map(m=>+(entries.filter(e=>e.date.startsWith(m.key)).reduce((s,e)=>s+e.minutes,0)/60).toFixed(1));
+  if(monthlyChart)monthlyChart.destroy();
+  monthlyChart=new Chart(document.getElementById('monthlyChart').getContext('2d'),{type:'bar',data:{labels:months.map(m=>m.label),datasets:[{label:'Hours',data:mData,backgroundColor:'#E85D2F',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'h'},grid:{color:'#E8DDD0'}},x:{grid:{display:false}}}}});
+  const appMap={};entries.forEach(e=>{appMap[e.app]=(appMap[e.app]||0)+e.minutes;});
+  const top=Object.entries(appMap).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const maxApp=top[0]?.[1]||1;
+  document.getElementById('report-apps').innerHTML=top.length?top.map(([n,m])=>`<div class="app-row"><div class="app-dot" style="background:${colorForApp(n)}"></div><div class="app-name">${n}</div><div class="app-bar-wrap" style="width:130px"><div class="app-bar-fill" style="width:${Math.round(m/maxApp*100)}%;background:${colorForApp(n)}"></div></div><div class="app-dur">${fmtHrs(m)}</div></div>`).join(''):'<div class="empty">No data yet.</div>';
+}
+
+function addEntry(){
+  const app=document.getElementById('f-app').value.trim();
+  const cat=document.getElementById('f-cat').value;
+  const date=document.getElementById('f-date').value;
+  const mins=parseInt(document.getElementById('f-dur').value);
+  const notes=document.getElementById('f-notes').value.trim();
+  if(!app||!date||!mins||mins<1){alert('Please fill in app, date and duration.');return;}
+  entries.push({id:Date.now().toString(),app,category:cat,date,minutes:mins,notes});
+  save();clearForm();
+  const m=document.getElementById('log-msg');m.style.display='flex';setTimeout(()=>m.style.display='none',2000);
+}
+function clearForm(){document.getElementById('f-app').value='';document.getElementById('f-dur').value='';document.getElementById('f-notes').value='';document.getElementById('f-date').value=today();}
+function deleteEntry(id){if(!confirm('Delete this entry?'))return;entries=entries.filter(e=>e.id!==id);save();renderEntries();}
+function openEdit(id){const e=entries.find(x=>x.id===id);if(!e)return;editingId=id;document.getElementById('e-app').value=e.app;document.getElementById('e-cat').value=e.category;document.getElementById('e-date').value=e.date;document.getElementById('e-dur').value=e.minutes;document.getElementById('e-notes').value=e.notes||'';document.getElementById('edit-modal').classList.add('open');}
+function closeModal(){document.getElementById('edit-modal').classList.remove('open');}
+function saveEdit(){const e=entries.find(x=>x.id===editingId);if(!e)return;e.app=document.getElementById('e-app').value.trim();e.category=document.getElementById('e-cat').value;e.date=document.getElementById('e-date').value;e.minutes=parseInt(document.getElementById('e-dur').value);e.notes=document.getElementById('e-notes').value.trim();save();closeModal();renderEntries();}
+function exportCSV(){const rows=[['app','category','date','minutes','notes'],...entries.map(e=>[e.app,e.category,e.date,e.minutes,e.notes||''])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='mti-worktrack.csv';a.click();}
+function importCSV(){const raw=document.getElementById('csv-input').value.trim();const lines=raw.split('\n').filter(Boolean);if(lines.length<2){showImportMsg('Paste at least one data row.',false);return;}let count=0;lines.slice(1).forEach(line=>{const cols=line.split(',').map(c=>c.replace(/^"|"$/g,'').trim());if(cols.length>=4){const mins=parseInt(cols[3]);if(cols[0]&&cols[2]&&mins>0){entries.push({id:Date.now()+Math.random()+'',app:cols[0],category:cols[1]||'work',date:cols[2],minutes:mins,notes:cols[4]||''});count++;}}});save();showImportMsg('Imported '+count+' entries!',true);document.getElementById('csv-input').value='';}
+function showImportMsg(msg,ok){const el=document.getElementById('import-msg');el.textContent=msg;el.style.color=ok?'#2D6880':'#E85D2F';el.style.display='block';setTimeout(()=>el.style.display='none',3000);}
+function loadSample(){const now=new Date();const samples=[['Photoshop','work',120,'Logo design'],['Figma','work',90,'UI mockups'],['YouTube','learning',45,'Design tutorial'],['Chrome','work',60,'Client research'],['VS Code','work',150,'Website build'],['Notion','work',40,'Project notes'],['YouTube','personal',30,'Music video']];let d=new Date(now);for(let i=0;i<7;i++){const date=new Date(d);date.setDate(d.getDate()-i);const ds=date.toISOString().split('T')[0];const n=2+Math.floor(Math.random()*3);for(let j=0;j<n;j++){const s=samples[Math.floor(Math.random()*samples.length)];entries.push({id:Date.now()+Math.random()+'',app:s[0],category:s[1],date:ds,minutes:s[2],notes:s[3]});}}save();showImportMsg('Sample data loaded! Check the Dashboard.',true);}
+
+async function generateAI(){
+  const out=document.getElementById('ai-output');
+  out.innerHTML='<div class="ai-box"><div class="ai-body">Connecting to AI…</div></div>';
+  const period=document.getElementById('ai-period').value;
+  const now=new Date();let list;
+  if(period==='month'){const s=new Date(now.getFullYear(),now.getMonth(),1).toISOString().slice(0,10);list=entries.filter(e=>e.date>=s);}
+  else if(period==='quarter'){const s=new Date(now.getFullYear(),now.getMonth()-2,1).toISOString().slice(0,10);list=entries.filter(e=>e.date>=s);}
+  else{const s=new Date(now.getFullYear(),0,1).toISOString().slice(0,10);list=entries.filter(e=>e.date>=s);}
+  if(!list.length){out.innerHTML='<div class="empty">No entries in this period.</div>';return;}
+  const totalMins=list.reduce((s,e)=>s+e.minutes,0);
+  const workMins=list.filter(e=>e.category==='work').reduce((s,e)=>s+e.minutes,0);
+  const learnMins=list.filter(e=>e.category==='learning').reduce((s,e)=>s+e.minutes,0);
+  const appMap={};list.forEach(e=>{appMap[e.app]=(appMap[e.app]||0)+e.minutes;});
+  const topApps=Object.entries(appMap).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([a,m])=>`${a} (${Math.round(m/60*10)/10}h)`).join(', ');
+  const pLabel=period==='month'?'this month':period==='quarter'?'the last 3 months':'this year';
+  const summary=`Work summary for ${pLabel}:\n\nDuring ${pLabel}, a total of ${Math.round(totalMins/60*10)/10} hours of professional activity were recorded across ${list.length} logged sessions. Of this, ${Math.round(workMins/60*10)/10} hours were dedicated to direct billable and project work, while ${Math.round(learnMins/60*10)/10} hours were invested in professional learning and skills development.\n\nThe primary tools and applications used were: ${topApps}. This reflects a consistent pattern of design, development and research activity.\n\nThe learning hours represent ongoing professional development directly relevant to the services provided, supporting the maintenance and improvement of the skills required for this self-employed work.\n\n(Generated locally. For an AI-written version, open this in the Claude app and use the AI summary feature there.)`;
+  lastAI=summary;
+  out.innerHTML=`<div class="ai-box"><div class="ai-hdr"><i class="ti ti-sparkles"></i> Work summary — ${pLabel}</div><div class="ai-body">${summary}</div></div>`;
+  document.getElementById('copy-btn').style.display='inline-flex';
+}
+function copyAI(){if(lastAI)navigator.clipboard.writeText(lastAI).then(()=>showImportMsg('Copied to clipboard!',true));}
+
+renderDashboard();
+</script>
+</body>
+</html>
